@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ぷるぷるフードタワー！ - 柔らか食べ物積み上げゲーム</title>
+  <meta name="description" content="プリン・ゼリー・豆腐・餅・マシュマロをぷるぷる積み上げる気持ちいい物理演算ゲーム">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="game-container">
+    <canvas id="game-canvas"></canvas>
+
+    <div id="ui-layer">
+      <!-- スコア -->
+      <div id="score-panel">
+        <div id="score-label">スコア</div>
+        <div id="score">0</div>
+      </div>
+
+      <!-- 高さインジケーター -->
+      <div id="height-panel">
+        <div id="height-label">高さ</div>
+        <div id="height-display">0m</div>
+      </div>
+
+      <!-- 次の食べ物 -->
+      <div id="next-panel">
+        <div id="next-label">NEXT</div>
+        <canvas id="next-canvas" width="80" height="80"></canvas>
+      </div>
+
+      <!-- 警告表示 -->
+      <div id="warning-container" class="hidden">
+        <span id="warning-text">⚠️ 危険！</span>
+      </div>
+
+      <!-- メッセージ -->
+      <div id="message-container" class="hidden"></div>
+
+      <!-- パーティクルコンテナ -->
+      <div id="particle-layer"></div>
+
+      <!-- ゲームオーバー画面 -->
+      <div id="game-over-screen" class="hidden">
+        <div class="screen-content">
+          <div class="screen-emoji">💥</div>
+          <h1 id="gameover-title">ぐしゃっ！</h1>
+          <p id="gameover-reason">崩壊しました</p>
+          <div class="score-display">
+            <div class="score-label-big">最終スコア</div>
+            <div id="final-score">0</div>
+          </div>
+          <div class="score-display">
+            <div class="score-label-big">最高記録</div>
+            <div id="best-score">0</div>
+          </div>
+          <button id="restart-btn" class="btn-primary">もう一度！</button>
+        </div>
+      </div>
+
+      <!-- スタート画面 -->
+      <div id="start-screen">
+        <div class="screen-content">
+          <div class="title-emoji">🍮✨</div>
+          <h1>ぷるぷる<br>フードタワー！</h1>
+          <p>柔らかい食べ物を<br>ぷるぷる積み上げよう！</p>
+          <div class="food-preview">
+            <span title="プリン">🍮</span>
+            <span title="ゼリー">🟡</span>
+            <span title="豆腐">⬜</span>
+            <span title="餅">⚪</span>
+            <span title="マシュマロ">🤍</span>
+          </div>
+          <div class="hint-box">
+            <p>📱 左右に動かして積み上げよう<br>
+            ⚠️ 落ちたらゲームオーバー！<br>
+            🏆 高く積むほど高得点！</p>
+          </div>
+          <button id="start-btn" class="btn-primary">スタート！</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="audio.js" defer></script>
+  <script src="foods.js" defer></script>
+  <script src="main.js" defer></script>
+</body>
+</html>
